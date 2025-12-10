@@ -296,8 +296,8 @@ async function loadDogImage() {
 async function loadActivity() {
     try {
         const result = await fetchWithCache(
-            'https://www.boredapi.com/api/activity',
-            'activity'
+            'proxy.php?endpoint=random',
+            'random'
         );
 
         updateCacheIndicator('activityCacheIndicator', result.fromCache);
