@@ -1,0 +1,128 @@
+/* ========================================
+   DÉMO 1 - GET SIMPLE : STYLES
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    padding: 40px;
+}
+
+h1 {
+    color: #2563eb;
+    margin-bottom: 10px;
+    font-size: 2em;
+}
+
+.subtitle {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
+.info-box {
+    background: #f0f4ff;
+    border-left: 4px solid #2563eb;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+}
+
+.info-box strong {
+    color: #2563eb;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 20px;
+}
+
+button:hover {
+    background: #f97316;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(249, 115, 22, 0.4);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#result {
+    background: #f9f9f9;
+    border-radius: 10px;
+    padding: 20px;
+    min-height: 100px;
+}
+
+.user-card {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: all 0.3s;
+}
+
+.user-card:hover {
+    border-color: #2563eb;
+    box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+    transform: translateX(5px);
+}
+
+.user-card h3 {
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.user-card p {
+    color: #666;
+    margin: 5px 0;
+}
+
+.loading {
+    text-align: center;
+    color: #2563eb;
+    font-size: 1.2em;
+}
+
+.error {
+    background: #ffe0e0;
+    border-left: 4px solid #ff4444;
+    color: #cc0000;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.code-example {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    overflow-x: auto;
+    margin: 20px 0;
+}
