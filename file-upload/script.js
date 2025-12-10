@@ -187,7 +187,15 @@ uploadBtn.addEventListener('click', async () => {
         // ENVOYER AVEC FETCH
         // IMPORTANT : Tu ne mets PAS de Content-Type header!
         // ========================================
-        const response = await fetch('https://httpbin.org/post', {
+
+        // Permet de tester différents statuts HTTP avec test-http.php
+        let uploadUrl = 'upload.php';
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('test')) {
+            uploadUrl = 'test-http.php?type=' + encodeURIComponent(params.get('test'));
+        }
+
+        const response = await fetch(uploadUrl, {
             method: 'POST',
             body: formData
             // ⚠️ NE PAS mettre Content-Type header!
@@ -238,8 +246,12 @@ function displayResult(data) {
         <p><strong>Taille totale:</strong> ${formatFileSize(getTotalSize())}</p>
         <p><strong>URL:</strong> ${data.url}</p>
         <details style="margin-top: 15px;">
-            <summary style="cursor: pointer; font-weight: 600;">Voir les données reçues</summary>
+            <summary style="cursor: pointer; font-weight: 600;">Voir les données reçues (formulaire)</summary>
             <pre style="background: #f0f0f0; padding: 10px; border-radius: 5px; overflow-x: auto; margin-top: 10px; font-size: 0.85em;">${JSON.stringify(data.form, null, 2)}</pre>
+        </details>
+        <details style="margin-top: 10px;">
+            <summary style="cursor: pointer; font-weight: 600;">Voir les fichiers uploadés</summary>
+            <pre style="background: #f0f0f0; padding: 10px; border-radius: 5px; overflow-x: auto; margin-top: 10px; font-size: 0.85em;">${JSON.stringify(data.files, null, 2)}</pre>
         </details>
     `;
 
